@@ -265,34 +265,30 @@ def_EHelper(vdotu) {
   longjmp_exception(EX_II);
 }
 
-// vdot.vv vd, vs2, vs1 : custom vector dot-product (matches XiangShan RTL VDotCore semantics)
-// sum = sign_ext(vd_old[31:0]) + SUM_{i=0}^{vl-1}( sign_ext(vs1[i]) * sign_ext(vs2[i]) )
-// vd[31:0] = sum[31:0]; vd[127:32] = 0 (32-bit scalar writeback)
-// vxsat: RTL vxsat CSR writeback is commented out under MinimalConfig, so we do NOT write vcsr either (keep difftest consistent)
 def_EHelper(vdot) {
   vector_vvv_check(s, false);
   check_vstart_exception(s);
-  if(check_vstart_ignore(s)) {
+  if (check_vstart_ignore(s)) {
     vp_set_dirty();
     return;
   }
-  // vd old value (low 32-bit, signed) as initial accumulator, same as RTL vdOld sign-extended into CSA tree
   get_vreg(id_dest->reg, 0, s1, 2, vtype->vlmul, 1, 0);
   __int128 acc = (__int128)(int64_t)*s1;
-  for(word_t idx = vstart->val; idx < vl->val; idx ++) {
+  for (word_t idx = vstart->val; idx < vl->val; idx++) {
     rtlreg_t mask = get_mask(0, idx);
-    if(s->vm == 0 && mask == 0) {
-      continue;
-    }
+    if (s->vm == 0 && mask == 0) continue;
     get_vreg(id_src->reg, idx, s0, vtype->vsew, vtype->vlmul, 1, 0);
     get_vreg(id_src2->reg, idx, s2, vtype->vsew, vtype->vlmul, 1, 0);
     acc += (__int128)(int64_t)*s0 * (__int128)(int64_t)*s2;
   }
-  // writeback: low 32 bits = acc, high 96 bits = 0 (same as RTL Cat(0.U(96.W), full(31,0)))
   vreg_i(id_dest->reg, 0) = (uint32_t)acc;
-  vreg_i(id_dest->reg, 1) = 0;
-  vreg_i(id_dest->reg, 2) = 0;
-  vreg_i(id_dest->reg, 3) = 0;
+  // Tail semantics match VDotFu: the result occupies the low 32 bits;
+  // ta=0 keeps the old upper 96 bits, ta=1 fills them with all ones.
+  if (RVV_AGNOSTIC && vtype->vta) {
+    vreg_i(id_dest->reg, 1) = 0xffffffffu;
+    vreg_i(id_dest->reg, 2) = 0xffffffffu;
+    vreg_i(id_dest->reg, 3) = 0xffffffffu;
+  }
   vp_set_dirty();
   vstart->val = 0;
 }

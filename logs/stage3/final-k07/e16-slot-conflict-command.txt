@@ -1,0 +1,2 @@
+5ef176e063fa8858b09e60598e1afd962f01edcd0353cb7bd4f0754ce35a0ba3  /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/final-regression/build/final-regression-riscv64-xs.bin
+/home/xiangshan/k07_dual_xs_difftest_20261106/build9/emu -i /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/final-regression/build/final-regression-riscv64-xs.bin --diff /home/xiangshan/projects/xs-env/NEMU/build/riscv64-nemu-interpreter-so 

@@ -1,0 +1,420 @@
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000F946 got=0x0000F946 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x0000803B got=0x0000803B valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=1 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00010A92 got=0x00010A92 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x000055B5 got=0x000055B5 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=2 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000DE12 got=0x0000DE12 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFB6F4 got=0xFFFFB6F4 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=3 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000F55D got=0x0000F55D valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFDF76 got=0xFFFFDF76 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=4 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x000124EE got=0x000124EE valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFF7F20 got=0xFFFF7F20 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=5 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x000115EC got=0x000115EC valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x00007BC8 got=0x00007BC8 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=6 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00013EF5 got=0x00013EF5 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFD7E7 got=0xFFFFD7E7 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=7 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00013643 got=0x00013643 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFDCB0 got=0xFFFFDCB0 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=8 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000C89D got=0x0000C89D valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFD93B got=0xFFFFD93B valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=9 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000DD4B got=0x0000DD4B valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFF7129 got=0xFFFF7129 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=10 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00014B0F got=0x00014B0F valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x00001FCA got=0x00001FCA valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=11 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00015549 got=0x00015549 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFD0DD got=0xFFFFD0DD valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=12 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000F759 got=0x0000F759 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFD940 got=0xFFFFD940 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=13 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000C286 got=0x0000C286 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFF23D got=0xFFFFF23D valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=14 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000C505 got=0x0000C505 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x000027D2 got=0x000027D2 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=15 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0001195D got=0x0001195D valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x00000D4A got=0x00000D4A valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=16 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000D13F got=0x0000D13F valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFFBD8 got=0xFFFFFBD8 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=17 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x000107A3 got=0x000107A3 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFF5DED got=0xFFFF5DED valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=18 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x00010AA0 got=0x00010AA0 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0xFFFFC2E0 got=0xFFFFC2E0 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=19 cases=19 pass=19 fail=0
+2.3.1   PASS P1 e8 1..16 x 1 (=136, same vector as XiangShan case 1)                  exp=0x00000088 got=0x00000088 valid=1 
+2.3.1   PASS P2 e8 127 x 127 x16 (=258064)                                            exp=0x0003F010 got=0x0003F010 valid=1 
+2.3.1   PASS P3 e8 (1..16) x (16..1) (=816)                                           exp=0x00000330 got=0x00000330 valid=1 
+2.3.1   PASS P4 e8 all +1 x all +1 (=16)                                              exp=0x00000010 got=0x00000010 valid=1 
+2.3.1   PASS P5 e8 random positive x random positive                                  exp=0x0000F123 got=0x0000F123 valid=1 
+2.3.2   PASS N1 e8 (-1..-16) x 1 (=-136, same vector as XiangShan case 2)             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N2 e8 (1..16) x (-1) (=-136)                                             exp=0xFFFFFF78 got=0xFFFFFF78 valid=1 
+2.3.2   PASS N3 e8 (-1..-16) x (-1) (=+136)                                           exp=0x00000088 got=0x00000088 valid=1 
+2.3.2   PASS N4 e8 alternating sign x 1 (=-8)                                         exp=0xFFFFFFF8 got=0xFFFFFFF8 valid=1 
+2.3.2   PASS N5 e8 all -1 x all -1 (=+16)                                             exp=0x00000010 got=0x00000010 valid=1 
+2.3.2   PASS N6 e8 random mixed-sign x random mixed-sign                              exp=0x0000C202 got=0x0000C202 valid=1 
+2.3.3   PASS B1 e8 127 x 1 x16 (=2032, XiangShan case 3)                              exp=0x000007F0 got=0x000007F0 valid=1 
+2.3.3   PASS B2 e8 -128 x 1 x16 (=-2048, XiangShan case 9)                            exp=0xFFFFF800 got=0xFFFFF800 valid=1 
+2.3.3   PASS B3 e8 -128 x -128 x16 (=+262144, max magnitude)                          exp=0x00040000 got=0x00040000 valid=1 
+2.3.3   PASS B4 e8 all zero x all zero, vdOld=0 (=0)                                  exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B5 e8 zero dot, vdOld=0x7FFFFFFF (max int32 passthrough)                 exp=0x7FFFFFFF got=0x7FFFFFFF valid=1 
+2.3.3   PASS B6 e8 dot=1, vdOld=0x7FFFFFFF (wrap to 0x80000000, XiangShan case 13)    exp=0x80000000 got=0x80000000 valid=1 
+2.3.3   PASS B7 e8 dot=1, vdOld=0xFFFFFFFF (wrap to 0)                                exp=0x00000000 got=0x00000000 valid=1 
+2.3.3   PASS B8 e8 127x127x16 + vdOld=0x7FFFFFFF (overflow wrap)                      exp=0x8003F00F got=0x8003F00F valid=1 
+
+SUMMARY seed=20 cases=19 pass=19 fail=0

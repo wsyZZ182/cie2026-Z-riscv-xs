@@ -1,6 +1,6 @@
 # stage3 / vdot-rtl-twopass
 
-K07 `vdot.vv` 的 **E16 两笔实现**源码副本，对应文档 `docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md`。
+K07 `vdot.vv` 的 **E16 两笔实现**及 Og2 发射补丁。构建与测试入口见[决赛交付与复现](../../../docs/stage3/决赛交付与复现.md)。
 
 ## 从 Booth VDotCore 到 K07
 
@@ -29,7 +29,7 @@ K07 `vdot.vv` 的 **E16 两笔实现**源码副本，对应文档 `docs/stage3/3
 | E32 | VDotCore | 同左，未改 |
 | `VIAlu` / `VipuCfg` | latency = 2 | **不变**，仍为 `CertainLatency(2)` |
 
-两笔版只改 `VDotFu.scala` 一个文件。`VIAlu.scala`、`VipuCfg`、`K07.sv` 全部保持原样。
+两笔算术接入使用 `VDotFu.scala`，发射约束通过 [Og2 补丁](k07-og2-reservation.patch)提供。
 
 ## 两笔怎么排进 2 拍
 
@@ -52,7 +52,7 @@ assert(!pass2Conflict,
   "VDotFu: e16 pass-2 request slot collides with a new vdot request ...")
 ```
 
-实测（背靠背压力测试，两条 `vdot` 的 PC 差 4 字节）断言从未触发：香山 vipu 的实际发射节奏会插入间隔。该断言是防御性检查。
+早期背靠背程序未触发断言。新增独立目的寄存器用例复现了第二笔冲突，Og2 在 E16 实际发射后预留下一拍，并在新 E8/E16 请求冲突时向发射队列返回 `block`。断言继续检查内部约束。 [失败原始记录](../../../logs/stage3/final-k07/e16-slot-conflict.txt)
 
 ## 复位边界
 

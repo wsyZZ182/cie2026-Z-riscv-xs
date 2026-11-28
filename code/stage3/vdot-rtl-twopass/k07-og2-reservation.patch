@@ -1,0 +1,50 @@
+diff --git a/src/main/scala/xiangshan/backend/datapath/Og2ForVector.scala b/src/main/scala/xiangshan/backend/datapath/Og2ForVector.scala
+--- a/src/main/scala/xiangshan/backend/datapath/Og2ForVector.scala
++++ b/src/main/scala/xiangshan/backend/datapath/Og2ForVector.scala
+@@ -7,6 +7,8 @@
+ import xiangshan._
+ import xiangshan.backend.BackendParams
+ import xiangshan.backend.Bundles._
++import xiangshan.backend.fu.FuType
++import yunsuan.VipuType
+ import xiangshan.backend.issue.EntryBundles.{EntryDeqRespBundle, RespType}
+ import xiangshan.backend.issue.{MemScheduler, VfScheduler}
+ import xiangshan.mem.{SqPtr, LqPtr}
+@@ -23,7 +25,6 @@
+   private val s1_dataVec2         = fromOg1.map(_.map(_.bits))
+   private val s1_readyVec2        = fromOg1.map(_.map(_.ready))
+   private val toExuFire           = toExu.map(_.map(_.fire))
+-  private val toExuReady          = toExu.map(_.map(_.ready))
+   private val og2IQNum: Int       = fromOg1.size
+   private val og2IQPerExuNum      = fromOg1.map(_.size).toSeq
+ 
+@@ -46,15 +47,26 @@
+         s2_toExuValid(i)(j) := false.B
+       }
+       s1_readyVec2(i)(j) := true.B
+-      toExu(i)(j).valid := s2_toExuValid(i)(j)
+-      toExu(i)(j).bits := s2_toExuData(i)(j)
++      val exu = toExu(i)(j)
++      val uop = s2_toExuData(i)(j)
++      val k07SlotConflict = if (uop.params.fuConfigs.exists(_.fuType == FuType.vipu)) {
++        val isVdot = FuType.FuTypeOrR(uop.fuType, FuType.vipu) && uop.fuOpType === VipuType.vdot_vv
++        val sew = uop.vpu.get.vsew(1, 0)
++        val isE16 = sew === 1.U
++        // A fired E16 vdot uses the same K07 port again in the next cycle.
++        // Og2 reports block to the issue queue if the next in-flight uop also needs K07.
++        val pass2Reserved = RegNext(toExuFire(i)(j) && isVdot && isE16, false.B)
++        pass2Reserved && isVdot && (sew === 0.U || isE16)
++      } else false.B
++      exu.valid := s2_toExuValid(i)(j) && !k07SlotConflict
++      exu.bits := uop
+     }
+   }
+   toIQOg2Resp.zipWithIndex.foreach {
+     case (toIQ, iqId) =>
+       toIQ.zipWithIndex.foreach {
+         case (og2Resp, exuId) =>
+-          val og2Failed = s2_toExuValid(iqId)(exuId) && !toExuReady(iqId)(exuId)
++          val og2Failed = s2_toExuValid(iqId)(exuId) && !toExuFire(iqId)(exuId)
+           og2Resp.valid := s2_toExuValid(iqId)(exuId)
+           og2Resp.bits.robIdx := s2_toExuData(iqId)(exuId).robIdx
+           og2Resp.bits.uopIdx.foreach(_ := s2_toExuData(iqId)(exuId).vpu.get.vuopIdx)

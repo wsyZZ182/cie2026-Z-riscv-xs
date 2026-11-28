@@ -1,0 +1,9 @@
+16ae9ddcda54fc9a2fddffad73174cf793ac7814
+b854caedd3d9847cd7f6ea569bfb4439f4ad73e0aa185449aaf82bb15ac0b0a8  K07.sv
+bba0aacfe670ed3ee9a9e4eca3aa87b86e7f2389d80f2aa8ed2f5b27b26a15f5  /home/xiangshan/k07_dual_xs_difftest_20261106/XiangShan/yunsuan/src/main/scala/k07/K07.scala
+d6314531bfbb5045dc4b45d51ad6659884ee5c53805849a418eab17c081553c2  /home/xiangshan/k07_dual_xs_difftest_20261106/XiangShan/yunsuan/src/main/scala/yunsuan/vector/VectorALU/VDotFu.scala
+ef37a2d216e2ae8bb218bf2a0c863ce3ae973b6795f5156ca979be48271275eb  /home/xiangshan/k07_dual_xs_difftest_20261106/XiangShan/yunsuan/src/main/scala/yunsuan/vector/vdot/VDotCore.scala
+1cff83ec28d147f7a6ed143b4466bf4be86b905bdf8b5fe4276bd9a33eca7f46  /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/vdot-rtl-twopass/xiangshan-base-integration.patch
+d68d81b28db3b75f77f2d95cf082e02c533df0db37dc8cad48448d5e7012b87f  /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/vdot-rtl-twopass/k07-og2-reservation.patch
+Verilator 5.048 2026-04-26 rev v5.048
+11.4.0

@@ -6,27 +6,32 @@
 
 ---
 
+## 决赛评分项与交付索引
+
+| 评分项 | 可核验交付物 |
+|---|---|
+| 阶段一 15 分 | [部署验证与 Hello 日志](logs/stage1/hello-run-log.md) · [操作原始日志 ZIP](logs/stage1/risc-v-stage1-logs-2026-11-06.zip) · [向量加法执行文档](docs/stage1/1.3向量加法执行文档-最终版.docx) · [vadd 源码](code/stage1/vadd/vadd.c) · [Hello 录屏](videos/stage1/hello-xiangshan.mp4) · [部署录屏网盘说明](videos/stage1/部署环境录屏.txt) |
+| 阶段二 20 分 | [指令设计](docs/stage2/2.1-vdot-vv-设计文档.md) · [RTL 接入](docs/stage2/2.2-vdot-RTL-实现说明.md) · 正数、负数与边界测试见下表 |
+| 阶段三 25 分 | [NEMU 补丁](code/stage3/nemu-vdot/nemu-vdot.patch) · [协同仿真](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) · [RVV 基线源码](code/stage3/vdot-baseline/vdot-baseline.c) · [基线验证](docs/stage3/3.2-基线功能实现与验证.md) · [波形与性能录屏](videos/stage3/k07_wave_perf.mp4) |
+| 技术路径合理性 10 分 · 软硬件协同理解 5 分 | [数据通路与版本说明](docs/stage3/决赛交付与复现.md#数据通路) · [VDotFu](code/stage3/vdot-rtl-twopass/VDotFu.scala) · [K07 交接包](code/stage2/K07_TEAM_HANDOFF_20261106_v2.zip) |
+| 功能验证有效性 10 分 | [13 项与 E16 新增回归结果](docs/stage3/决赛交付与复现.md#修复后-minimalconfig-整核回归) · [13 项源码](code/stage2/vdot-test/vdot-test.c) · [E16 新增回归源码](code/stage3/final-regression/final-regression.c) · [请求槽冲突原始记录](logs/stage3/final-k07/e16-slot-conflict.txt) · [Og2 预留补丁](code/stage3/vdot-rtl-twopass/k07-og2-reservation.patch) |
+| 微架构优化分析 5 分 | [决赛同配置性能结果](docs/stage3/决赛交付与复现.md#同配置性能重测) · [重测源码](code/stage3/bench/final-k07/final-k07-bench.c) · [初赛周期与 STA 报告](docs/stage3/3.3-延迟加速比分析.md) |
+| 设计优化独特性 5 分 | [Booth 与 K07 结构及定量对照](docs/stage3/决赛交付与复现.md#booth-与-k07-对照) |
+| 扩展应用潜力 5 分 | [256 位逻辑向量的模块级分块验证](docs/stage3/决赛交付与复现.md#256-位逻辑向量分块) · [测试平台](code/stage3/vdot-rtl-twopass/e16-regression.sv) · [原始结果](logs/stage3/final-k07/module-e16-vlen256.txt) |
+
+| 阶段二基础覆盖 | 源码 | 结果 |
+|---|---|---|
+| 正数 | [模块测试平台](code/stage2/k07-e8-module-test/k07e8_23_test.cpp) | [5 例报告](docs/stage2/2.3-功能验证报告.md#21-231-正数点积测试5-例) · [原始记录](logs/stage2/k07-e8-module-test/sim_seed1.txt#L1-L5) |
+| 负数 | [模块测试平台](code/stage2/k07-e8-module-test/k07e8_23_test.cpp) | [6 例报告](docs/stage2/2.3-功能验证报告.md#22-232-负数点积测试6-例) · [原始记录](logs/stage2/k07-e8-module-test/sim_seed1.txt#L6-L11) |
+| 边界值 | [模块测试平台](code/stage2/k07-e8-module-test/k07e8_23_test.cpp) | [8 例报告](docs/stage2/2.3-功能验证报告.md#23-233-边界值测试8-例) · [原始记录](logs/stage2/k07-e8-module-test/sim_seed1.txt#L12-L19) |
+
+阶段一的原始操作日志随 ZIP 交付，解包后从 `logs/stage1/` 读取。仓库默认忽略裸 `*.log`。
+
 ## 📋 项目简介
 
 点积（Dot Product）是深度学习模型的核心计算内核，在推荐系统、大语言模型（LLM）等 AI 应用中通常占据总计算量的 60%–80%。本项目在国产开源高性能 RISC-V 处理器「香山」昆明湖 V2 平台上，**新增一条自定义向量点积指令 `vdot.vv`（SEW=8, VLEN=128）**，通过整模块嵌入独立设计的高速点积单元 **K07**（BWFast 24 配置之一，计数树压缩方案），在香山向量执行单元（VIPU/VIAlu）中以极小面积开销换取点积吞吐提升，满足边缘 LLM 推理对高性能、低功耗、低成本的需求。
 
 **设计演进**：初版基于香山原生 VDotCore（Radix-4 Booth 8×8 乘法器 + CSA 归约）实现并修复 Booth 符号补偿 bug；随后在独立模块工程中构建 **48 个候选实现**（Booth/Karatsuba/CSA 计数树/字节级流水等），统一综合比较后选定 **K07**（S02+S03+S04+S06+S07）作为最终 vdot 加速单元，**E8 单拍走 K07 计数树点积（II=1），E16 由 K07 拆两笔完成 8 对，E32 回退香山原生乘法器路径**，并完成交付版双模式整核 DiffTest 13 项（13/13 PASS）与 BWFast 版 700 用例回归。
-
-## 评审材料索引
-
-| 评分项 | 材料与证据 |
-|---|---|
-| 阶段一交付物（15 分） | [环境部署验证](logs/stage1/hello-run-log.md) · [操作日志包](logs/stage1/risc-v-stage1-logs-2026-11-06.zip) · [向量加法执行文档](docs/stage1/1.3向量加法执行文档-最终版.docx) |
-| 阶段二交付物（20 分） | [指令设计](docs/stage2/2.1-vdot-vv-设计文档.md) · [RTL 接入](docs/stage2/2.2-vdot-RTL-实现说明.md) · [最终双模式 RTL](code/stage3/vdot-rtl-twopass/VDotFu.scala) · [基础功能测试](code/stage2/vdot-test/vdot-test.c) |
-| 阶段三交付物（25 分） | [NEMU 扩展补丁](code/stage3/nemu-vdot/nemu-vdot.patch) · [整核 DiffTest 报告](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) · [RVV 基线](code/stage3/vdot-baseline/vdot-baseline.c) · [延迟与吞吐报告](docs/stage3/3.3-延迟加速比分析.md) |
-| 技术路径合理性（10 分） | [设计文档 §10](docs/stage2/2.1-vdot-vv-设计文档.md#10-数据通路与香山集成v11-重写v14-k07-嵌入) 说明如何复用香山向量译码、发射和写回。最终实现走 `VIPU → VIAlu → VDotFu`，E8/E16 使用 K07，E32 沿用 VDotCore。 |
-| 功能验证有效性（10 分） | [整核日志第 5–20 行](logs/stage3/cosim-vdot-test.log#L5-L20) 给出 DiffTest 启用和 13 项输出。前三项覆盖正数、负数和边界值，输出分别为 136、−136、2032。[新增 E16 模块回归](code/stage3/vdot-rtl-twopass/e16-regression.md) 覆盖跨半区 mask、`vl` 裁剪和请求间隔。 |
-| 微架构优化分析（5 分） | [性能报告](docs/stage3/3.3-延迟加速比分析.md) 提供同一口径下的基线对照。报告记录 `MinimalConfig` 的依赖链延迟、独立指令吞吐和 ASAP7 的 STA 路径结果。 |
-| 软硬件协同理解（5 分） | [协同仿真报告](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) 说明 NEMU 如何按指令语义生成架构结果，以及 DiffTest 如何在指令提交时对照 RTL 状态。 |
-| 设计优化独特性（5 分） | [Booth VDotCore 与 K07 结构对照](code/stage3/vdot-rtl-twopass/README.md#从-booth-vdotcore-到-k07) 列出共享部分积、3:2 计数树、20+12 分裂前缀加法器和面积证据。 |
-| 扩展应用潜力（5 分） | [逻辑 VLEN=256 分块验证](code/stage3/vdot-rtl-twopass/e16-regression.md#逻辑-vlen256-分块验证) 用两段 E8 请求处理 32 对元素，4 项模块级用例通过，覆盖跨 128 位边界的 mask 和尾部。 |
-
-本轮本地新增了 **5 项 E8/E16 和 4 项 VLEN=256 分块的模块级通过结果**，并确认了强制相邻两拍请求时的冲突断言。整核 13/13 为已有结果。[整核复跑脚本](code/stage3/vdot-rtl-twopass/run-fullcore-regression.sh) 可在最终双模式开发机上采集新日志和提交跟踪。`KunminghuV2Config` 正式性能重测待完成。
 
 ## 🏆 赛题信息
 
@@ -115,9 +120,9 @@ cie2026-Z-riscv-xs/
 
 ### 阶段三：验证与优化（高难度）
 - ✅ 为 NEMU 模拟器新增 `vdot.vv` 指令支持（不写 vxsat/vcsr，与 RTL 口径一致）
-- ✅ NEMU 与 RTL 协同仿真（Difftest）验证一致性（整核 700 用例通过）
+- ✅ NEMU 与 RTL 协同仿真（Difftest）验证一致性（早期 BWFast 的 700 用例另见归档）
 - ✅ 用已有向量指令组合实现相同功能作为 Baseline（`vwmul.vv` + `vwredsum.vs` 组合，13 用例一致，`instrCnt 16521 / cycleCnt 60656`）
-- ✅ 延迟/吞吐加速比分析（`3.3`）：交付版 K07 的 ASAP7 动态路径为 2128.0 ps，原生 `vwmul` 为 4885.7 ps。历史 MinimalConfig 吞吐报告值约 3.99×，最终双模式 RTL 待重测。
+- ✅ 最终双模式 RTL 已完成 [E8/E16 同配置周期重测](docs/stage3/决赛交付与复现.md#同配置性能重测)。原生 `vwmul` 与 K07 独立算术块的历史 ASAP7 路径比为 2.30×。
 
 ## 🛠 技术栈
 

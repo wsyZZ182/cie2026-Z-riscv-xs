@@ -1,0 +1,13 @@
+PASS E16 vl=4 result=0000000000000000000000000000000a
+PASS E16 to E16 with one idle cycle, vl=5 result=00000000000000000000000000000005
+PASS E16 vl=8, mask across halves, old vd retained result=112233445566778899aabbcc00000005
+PASS E16 to E8 with one idle cycle result=00000000000000000000000000000004
+PASS E16 vl=8, signed result wraps modulo 2^32 result=000000000000000000000000ffffffe0
+PASS VLEN=256 tiled E8 vl=32 mask=ffffffff seed=00000025 result=00000000000000000000000000000735
+PASS VLEN=256 tiled E8 vl=32 mask=00018000 seed=7fffffff result=0000000000000000000000007fffff8f
+PASS VLEN=256 tiled E8 vl=17 mask=00038000 seed=ffffffff result=000000000000000000000000ffffff8f
+PASS VLEN=256 tiled E8 vl=16 mask=00018000 seed=0000007b result=0000000000000000000000000000000b
+- e16-regression.sv:120: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.048 2026-04-26
+- Verilator: $finish at 270ps; walltime 0.000 s; speed 897.457 ns/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 7 MB

@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.patch text eol=lf
+logs/stage2/k07-e8-module-test/*.txt -text
+logs/stage3/final-k07/*.txt -text

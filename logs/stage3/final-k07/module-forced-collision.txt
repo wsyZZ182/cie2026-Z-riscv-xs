@@ -1,0 +1,5 @@
+Assertion failed: VDotFu: e16 pass-2 request slot collides with a new vdot request (e16 must be followed by at least one bubble)
+    at VDotFu.scala:103 assert(!pass2Conflict,
+[25] %Fatal: e16-regression.sv:133: Assertion failed in $unit.xs_assert_v2: RTL assertion at VDotFu_generated.sv:130
+%Error: e16-regression.sv:133: Verilog $stop
+Aborting...

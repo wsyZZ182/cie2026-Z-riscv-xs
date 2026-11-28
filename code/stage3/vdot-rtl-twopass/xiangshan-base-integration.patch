@@ -1,0 +1,71 @@
+diff --git a/build.sc b/build.sc
+index d6797e2ae..4330efb9b 100644
+--- a/build.sc
++++ b/build.sc
+@@ -240,7 +240,7 @@ trait XiangShanModule extends ScalaModule {
+   val resourcesPATH = pwd.toString() + "/src/main/resources"
+   val envPATH = sys.env("PATH") + ":" + resourcesPATH
+ 
+-  override def forkEnv = Map("PATH" -> envPATH)
++  override def forkEnv = Map("PATH" -> envPATH) ++ sys.env.get("NOOP_HOME").map(v => "NOOP_HOME" -> v)
+ }
+ 
+ object xiangshan extends XiangShanModule with HasChisel with ScalafmtModule {
+diff --git a/src/main/scala/xiangshan/backend/decode/Instructions.scala b/src/main/scala/xiangshan/backend/decode/Instructions.scala
+index 0b2f535ab..0455fcc91 100644
+--- a/src/main/scala/xiangshan/backend/decode/Instructions.scala
++++ b/src/main/scala/xiangshan/backend/decode/Instructions.scala
+@@ -25,3 +25,10 @@ object Zimop {
+   def MOP_R  = BitPat("b1?00??0111???????100?????1110011")
+   def MOP_RR = BitPat("b1?00??1??????????100?????1110011")
+ }
++
++// 2026 CIE RISC-V 大赛·香山应用赛道：自定义 vdot.vv 归约指令（阶段二）
++// 编码：funct6=000100 + vm + vs2 + vs1 + funct3=011 + vd + opcode=1010111
++// 注：funct3=100(OPMVV) 下 funct6=000100 与 vminu.vx 冲突，故选用 funct3=011 的空闲组合
++object VDot {
++  def VDOT_VV = BitPat("b000100_?_?????_?????_011_?????_1010111")
++}
+diff --git a/src/main/scala/xiangshan/backend/decode/VecDecoder.scala b/src/main/scala/xiangshan/backend/decode/VecDecoder.scala
+index 376419107..a0ba20429 100644
+--- a/src/main/scala/xiangshan/backend/decode/VecDecoder.scala
++++ b/src/main/scala/xiangshan/backend/decode/VecDecoder.scala
+@@ -12,6 +12,7 @@ import xiangshan.backend.fu.FuType
+ import xiangshan._
+ import yunsuan.{VfpuType, VipuType, VimacType, VpermType, VialuFixType, VfaluType, VfmaType, VfdivType, VfcvtType, VidivType}
+ import xiangshan.backend.decode.Zvbb._
++import xiangshan.backend.decode.VDot._
+ 
+ abstract class VecDecode extends XSDecodeBase {
+   def generate() : List[BitPat]
+@@ -408,6 +409,8 @@ object VecDecoder extends DecodeConstants {
+     VREDMINU_VS  -> OPMVV(T, FuType.vipu, VipuType.vredminu_vs, F, T, F, UopSplitType.VEC_VRED),
+     VREDOR_VS    -> OPMVV(T, FuType.vipu, VipuType.vredor_vs, F, T, F, UopSplitType.VEC_VRED),
+     VREDSUM_VS   -> OPMVV(T, FuType.vipu, VipuType.vredsum_vs, F, T, F, UopSplitType.VEC_VRED),
++    // 2026 CIE 大赛自定义：vdot.vv（向量点积归约，挂 vipu 归约通路）
++    VDOT_VV      -> OPMVV(T, FuType.vipu, VipuType.vdot_vv, F, T, F, UopSplitType.VEC_VRED),
+     VREDXOR_VS   -> OPMVV(T, FuType.vipu, VipuType.vredxor_vs, F, T, F, UopSplitType.VEC_VRED),
+     VREM_VV      -> OPMVV(T, FuType.vidiv, VidivType.vrem, F, T, F, UopSplitType.VEC_VVV),
+     VREMU_VV     -> OPMVV(T, FuType.vidiv, VidivType.vremu, F, T, F, UopSplitType.VEC_VVV),
+diff --git a/src/main/scala/xiangshan/backend/fu/wrapper/VIPU.scala b/src/main/scala/xiangshan/backend/fu/wrapper/VIPU.scala
+index 01346b645..98e487c30 100644
+--- a/src/main/scala/xiangshan/backend/fu/wrapper/VIPU.scala
++++ b/src/main/scala/xiangshan/backend/fu/wrapper/VIPU.scala
+@@ -70,6 +70,9 @@ class VIAluDecoder (implicit p: Parameters) extends XSModule {
+     BitPat(VipuType.vwredsumu_vs) -> List(BitPat(VAluOpcode.vredsum), uSew, uSew, uSew2),
+     BitPat(VipuType.vwredsum_vs)  -> List(BitPat(VAluOpcode.vredsum), sSew, sSew, sSew2),
+ 
++    // 2026 CIE 大赛自定义：vdot.vv（有符号点积归约，源/目标均按 SEW）
++    BitPat(VipuType.vdot_vv)      -> List(BitPat(VAluOpcode.vdot), sSew, sSew, sSew),
++
+     BitPat(VipuType.vcpop_m)      -> List(BitPat(VAluOpcode.vcpop), mask, mask, uSew),
+     BitPat(VipuType.vfirst_m)     -> List(BitPat(VAluOpcode.vfirst), mask, mask, uSew),
+     BitPat(VipuType.vmsbf_m)      -> List(BitPat(VAluOpcode.vmsbf), mask, mask, mask),
+@@ -87,7 +90,6 @@ class VIAluDecoder (implicit p: Parameters) extends XSModule {
+ 
+ class VIPU(cfg: FuConfig)(implicit p: Parameters) extends VecPipedFuncUnit(cfg) {
+   XSError(io.in.valid && io.in.bits.ctrl.fuOpType === VipuType.dummy, "VIPU OpType not supported")
+-
+   // params alias
+   private val dataWidth = cfg.destDataBits
+   private val dataWidthOfDataModule = 64
