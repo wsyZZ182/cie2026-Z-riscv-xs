@@ -11,7 +11,7 @@
 | 评分项 | 可核验交付物 |
 |---|---|
 | 阶段一 15 分 | [部署验证与 Hello 日志](logs/stage1/hello-run-log.md) · [操作原始日志 ZIP](logs/stage1/risc-v-stage1-logs-2026-11-06.zip) · [向量加法执行文档](docs/stage1/1.3向量加法执行文档-最终版.docx) · [vadd 源码](code/stage1/vadd/vadd.c) · [Hello 录屏](videos/stage1/hello-xiangshan.mp4) · [部署录屏网盘说明](videos/stage1/部署环境录屏.txt) |
-| 阶段二 20 分 | [指令设计](docs/stage2/2.1-vdot-vv-设计文档.md) · [RTL 接入](docs/stage2/2.2-vdot-RTL-实现说明.md) · 正数、负数与边界测试见下表 |
+| 阶段二 20 分 | [指令设计](docs/stage2/2.1-vdot-vv-设计文档.md) · [压缩树调度复核](docs/stage2/2.5-压缩树调度复核与工艺库取舍.md) · [RTL 接入](docs/stage2/2.2-vdot-RTL-实现说明.md) · 正数、负数与边界测试见下表 |
 | 阶段三 25 分 | [NEMU 补丁](code/stage3/nemu-vdot/nemu-vdot.patch) · [协同仿真](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) · [RVV 基线源码](code/stage3/vdot-baseline/vdot-baseline.c) · [基线验证](docs/stage3/3.2-基线功能实现与验证.md) · [波形与性能录屏](videos/stage3/k07_wave_perf.mp4) |
 | 技术路径合理性 10 分 · 软硬件协同理解 5 分 | [数据通路与版本说明](docs/stage3/决赛交付与复现.md#数据通路) · [VDotFu](code/stage3/vdot-rtl-twopass/VDotFu.scala) · [K07 交接包](code/stage2/K07_TEAM_HANDOFF_20261106_v2.zip) |
 | 功能验证有效性 10 分 | [13 项与 E16 新增回归结果](docs/stage3/决赛交付与复现.md#kunminghuv2config-整核复跑) · [13 项源码](code/stage2/vdot-test/vdot-test.c) · [E16 新增回归源码](code/stage3/final-regression/final-regression.c) · [请求槽冲突原始记录](logs/stage3/final-k07/e16-slot-conflict.txt) · [Og2 预留补丁](code/stage3/vdot-rtl-twopass/k07-og2-reservation.patch) |
@@ -73,7 +73,7 @@ cie2026-Z-riscv-xs/
 │       └── vdot-rtl-twopass/              # 交付版两笔实现（VDotFu.scala + K07_blackbox.scala）
 ├── docs/
 │   ├── stage1/                            # 1.3 向量加法执行过程文档（.docx）
-│   ├── stage2/                            # 2.1 设计文档（v1.7，K07 已并入 §7–§13）/ 2.2 RTL 实现说明 /
+│   ├── stage2/                            # 2.1 设计文档（v1.8，K07 已并入 §7–§13）/ 2.2 RTL 实现说明 /
 │   │                                      #   2.3 功能验证报告 / 2.4 Karatsuba 乘法器算法对比
 │   ├── stage3/                            # 3.1 NEMU 扩展与协同仿真 / 3.2 基线功能 / 3.3 延迟与吞吐加速比
 │   └── K07研发演进讲解_压缩树修订版_20261108.pptx   # 技术演进汇报（K07 压缩树 3:2 修订版）
@@ -108,7 +108,7 @@ cie2026-Z-riscv-xs/
 - ✅ 基于仿真波形分析向量加法指令在香山中的执行过程
 
 ### 阶段二：设计与实现（中等）
-- ✅ `vdot.vv` 设计文档（**v1.7**：指令语义、微架构、数据通路；K07 最终方案已按环节并入 §7–§13，见 §7.1b 结构、§7.1c 末端 CPA、§7.3b E16 两笔）
+- ✅ `vdot.vv` 设计文档（**v1.8**：指令语义、微架构、数据通路；K07 最终方案已按环节并入 §7–§13，见 §7.1b 结构、§7.1c 末端 CPA、§7.3b E16 两笔）。压缩树为何维持 3:2、换工艺库如何复评，见 [`2.5`](docs/stage2/2.5-压缩树调度复核与工艺库取舍.md)
 - ✅ 原版 `vdot.vv` RTL 实现（Chisel，VDotCore Booth 修复版）
 - ✅ **K07 高速点积单元**（BWFast 24 配置之一）：模块级验证（19 例 × 20 seed = **380/380**）+ 整核接入（Phase 0/1）
 - ✅ **BWFast 版整核 DiffTest：700 用例全部通过**（E8 走 K07 / E16/E32 回退原生，17209 条指令全提交，无 mismatch/ABORT）
@@ -146,13 +146,13 @@ cie2026-Z-riscv-xs/
   vd 高 96 位写 0；要纯 Σ 先把 vd 初值清零。
 - **指令编码**：funct6=`000100` + funct3=`011` + opcode=`1010111`（示例 `0x12103157` = vdot.vv v2,v0,v1）。funct3=011 为 OPMVV 区空闲组合，避开与 `vminu.vx` 的冲突。
 - **最终微架构（K07，v1.4 起）**：
-  - **E8**：16 对 8 位元素点积，16 个共享 **BW8** 部分积生成器 + **组内 carry-save 两行 + 四组等权合并进 3:2 全加器计数树**（S04 有界两步前瞻调度在 3/7/15 中选宽，但实测 **1257 次压缩全部为 3:2**，S02 7:3 / S03 15:4 两条高阶路径**从未被选中**，见 [`2.1` §7.1b](docs/stage2/2.1-vdot-vv-设计文档.md) 复核注记），**S06 高位符号补偿常量 + S07 三来源字节路由**参与部分积生成，末端 **20+12 分裂前缀 CPA**（`SplitPrefix20x12`），单拍、II=1；**替代原 Booth 8×8 乘法器**。
+  - **E8**：16 对 8 位元素点积，16 个共享 **BW8** 部分积生成器 + **组内 carry-save 两行 + 四组等权合并进 3:2 全加器计数树**（S04 有界两步前瞻调度在 3/7/15 中选宽，但实测 **1257 次压缩全部为 3:2**，S02 7:3 / S03 15:4 两条高阶路径**从未被选中**；修正成本模型后 7:3 可触发，但在 **ASAP7** 下单计数器面积 **5.8 倍**、全设计 **+5.8%**，时序收益未证实，故交付维持 3:2——换工艺库须复评，详见 [`2.5`](docs/stage2/2.5-压缩树调度复核与工艺库取舍.md) 与 [`2.1` §7.1b](docs/stage2/2.1-vdot-vv-设计文档.md)），**S06 高位符号补偿常量 + S07 三来源字节路由**参与部分积生成，末端 **20+12 分裂前缀 CPA**（`SplitPrefix20x12`），单拍、II=1；**替代原 Booth 8×8 乘法器**。
   - **E16**：K07 拆两笔完成 8 对——第 1 笔算元素 0–3（低 64 位、`mask[3:0]`、`vdOld=old_vd`），第 2 笔算元素 4–7（高 64 位下移、`mask[7:4]`、`vdOld=第 1 笔结果`），仅第 2 笔写回；两笔都落在原 `CertainLatency(2)` 窗口内，`VIAlu`/`VipuCfg` 无需改动。
   - **E32**：整核中**回退香山原生乘法器路径**（§7）；K07 无 e32 模式。
   - **饱和/vxsat**：K07 不产生 vxsat、不实现饱和（模 2³²）；与 NEMU vdot（不写 vcsr）口径一致。
   - 结构指标（Yosys 通用门级，无工艺库）：comb 11,454 / reg 621 / 逻辑深度 65。
 - **接入方式**：在香山向量执行单元注册自定义 opcode（`VipuType.vdot_vv`），`VDotFu.scala` 整模块嵌入 `BWFastTop`（K07），E8/E16 走 K07（E16 为两笔）、E32 走原 `VDotCore`；K07 输入取**当前指令原始输入**（关键时序修复：规避 fire 沿捕获上一条指令锁存值的错位）。
-- **设计文档**：详见 [`docs/stage2/2.1-vdot-vv-设计文档.md`](docs/stage2/2.1-vdot-vv-设计文档.md)（v1.7；K07 结构 §7.1b、末端 20+12 分裂前缀 §7.1c、E16 两笔 §7.3b）、[`docs/stage2/2.2-vdot-RTL-实现说明.md`](docs/stage2/2.2-vdot-RTL-实现说明.md)（§2.3 接入九处、§3.7 窄 E8 对照件）与 [`archive/BWFast_20261030/v1.4-final/PHASE1-VERIFY.md`](archive/BWFast_20261030/v1.4-final/PHASE1-VERIFY.md)（Phase 1 历史记录）。
+- **设计文档**：详见 [`docs/stage2/2.1-vdot-vv-设计文档.md`](docs/stage2/2.1-vdot-vv-设计文档.md)（v1.8；K07 结构 §7.1b、末端 20+12 分裂前缀 §7.1c、E16 两笔 §7.3b）、[`docs/stage2/2.5-压缩树调度复核与工艺库取舍.md`](docs/stage2/2.5-压缩树调度复核与工艺库取舍.md)（压缩树为何维持 3:2、换库判据）、[`docs/stage2/2.2-vdot-RTL-实现说明.md`](docs/stage2/2.2-vdot-RTL-实现说明.md)（§2.3 接入九处、§3.7 窄 E8 对照件）与 [`archive/BWFast_20261030/v1.4-final/PHASE1-VERIFY.md`](archive/BWFast_20261030/v1.4-final/PHASE1-VERIFY.md)（Phase 1 历史记录）。
 
 ## 🧪 测试与验证
 
