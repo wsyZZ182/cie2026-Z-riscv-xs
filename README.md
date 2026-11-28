@@ -12,6 +12,22 @@
 
 **设计演进**：初版基于香山原生 VDotCore（Radix-4 Booth 8×8 乘法器 + CSA 归约）实现并修复 Booth 符号补偿 bug；随后在独立模块工程中构建 **48 个候选实现**（Booth/Karatsuba/CSA 计数树/字节级流水等），统一综合比较后选定 **K07**（S02+S03+S04+S06+S07）作为最终 vdot 加速单元，**E8 单拍走 K07 计数树点积（II=1），E16 由 K07 拆两笔完成 8 对，E32 回退香山原生乘法器路径**，并完成交付版双模式整核 DiffTest 13 项（13/13 PASS）与 BWFast 版 700 用例回归。
 
+## 评审材料索引
+
+| 评分项 | 材料与证据 |
+|---|---|
+| 阶段一交付物（15 分） | [环境部署验证](logs/stage1/hello-run-log.md) · [操作日志包](logs/stage1/risc-v-stage1-logs-2026-11-06.zip) · [向量加法执行文档](docs/stage1/1.3向量加法执行文档-最终版.docx) |
+| 阶段二交付物（20 分） | [指令设计](docs/stage2/2.1-vdot-vv-设计文档.md) · [RTL 接入](docs/stage2/2.2-vdot-RTL-实现说明.md) · [最终双模式 RTL](code/stage3/vdot-rtl-twopass/VDotFu.scala) · [基础功能测试](code/stage2/vdot-test/vdot-test.c) |
+| 阶段三交付物（25 分） | [NEMU 扩展补丁](code/stage3/nemu-vdot/nemu-vdot.patch) · [整核 DiffTest 报告](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) · [RVV 基线](code/stage3/vdot-baseline/vdot-baseline.c) · [延迟与吞吐报告](docs/stage3/3.3-延迟加速比分析.md) |
+| 技术路径合理性（10 分） | [设计文档 §10](docs/stage2/2.1-vdot-vv-设计文档.md#10-数据通路与香山集成v11-重写v14-k07-嵌入) 说明如何复用香山向量译码、发射和写回。最终实现走 `VIPU → VIAlu → VDotFu`，E8/E16 使用 K07，E32 沿用 VDotCore。 |
+| 功能验证有效性（10 分） | [整核日志第 5–20 行](logs/stage3/cosim-vdot-test.log#L5-L20) 给出 DiffTest 启用和 13 项输出。前三项覆盖正数、负数和边界值，输出分别为 136、−136、2032。[新增 E16 模块回归](code/stage3/vdot-rtl-twopass/e16-regression.md) 覆盖跨半区 mask、`vl` 裁剪和请求间隔。 |
+| 微架构优化分析（5 分） | [性能报告](docs/stage3/3.3-延迟加速比分析.md) 提供同一口径下的基线对照。报告记录 `MinimalConfig` 的依赖链延迟、独立指令吞吐和 ASAP7 的 STA 路径结果。 |
+| 软硬件协同理解（5 分） | [协同仿真报告](docs/stage3/3.1-NEMU-vdot-指令扩展与协同仿真验证.md) 说明 NEMU 如何按指令语义生成架构结果，以及 DiffTest 如何在指令提交时对照 RTL 状态。 |
+| 设计优化独特性（5 分） | [Booth VDotCore 与 K07 结构对照](code/stage3/vdot-rtl-twopass/README.md#从-booth-vdotcore-到-k07) 列出共享部分积、3:2 计数树、20+12 分裂前缀加法器和面积证据。 |
+| 扩展应用潜力（5 分） | [逻辑 VLEN=256 分块验证](code/stage3/vdot-rtl-twopass/e16-regression.md#逻辑-vlen256-分块验证) 用两段 E8 请求处理 32 对元素，4 项模块级用例通过，覆盖跨 128 位边界的 mask 和尾部。 |
+
+本轮本地新增了 **5 项 E8/E16 和 4 项 VLEN=256 分块的模块级通过结果**，并确认了强制相邻两拍请求时的冲突断言。整核 13/13 为已有结果。[整核复跑脚本](code/stage3/vdot-rtl-twopass/run-fullcore-regression.sh) 可在最终双模式开发机上采集新日志和提交跟踪。`KunminghuV2Config` 正式性能重测待完成。
+
 ## 🏆 赛题信息
 
 | 项目 | 内容 |
@@ -101,7 +117,7 @@ cie2026-Z-riscv-xs/
 - ✅ 为 NEMU 模拟器新增 `vdot.vv` 指令支持（不写 vxsat/vcsr，与 RTL 口径一致）
 - ✅ NEMU 与 RTL 协同仿真（Difftest）验证一致性（整核 700 用例通过）
 - ✅ 用已有向量指令组合实现相同功能作为 Baseline（`vwmul.vv` + `vwredsum.vs` 组合，13 用例一致，`instrCnt 16521 / cycleCnt 60656`）
-- ✅ 延迟/吞吐加速比分析（`3.3`）：已分两个互不可乘的口径给出——**路径口径**（交付版 K07 在 ASAP7 物理流程 + STA，动态 2128.0 ps vs 原生 `vwmul` 4885.7 ps → 2.30×）；**周期口径**（MinimalConfig + `rdcycle`，1.78 vs 7.1 周期/op → 3.99×）
+- ✅ 延迟/吞吐加速比分析（`3.3`）：交付版 K07 的 ASAP7 动态路径为 2128.0 ps，原生 `vwmul` 为 4885.7 ps。历史 MinimalConfig 吞吐报告值约 3.99×，最终双模式 RTL 待重测。
 
 ## 🛠 技术栈
 
@@ -161,7 +177,7 @@ cie2026-Z-riscv-xs/
 | 场景 | Baseline（周期/op） | vdot（周期/op） | 比值 |
 |---|---|---|---|
 | 延迟·依赖链（e8/e16/e32） | 7.0 ~ 7.1 | 7.0 | **≈1.0×（打平，均受写回等待支配）** |
-| 吞吐·背靠背（e8/e16） | 7.1 | 1.78 | **3.99×** |
+| 历史吞吐·背靠背（e8/e16） | 7.1 | 1.78 | **约 3.99×** |
 | 吞吐·背靠背（e32） | 2.7 | 1.78 | **1.52×** |
 
 **② 路径口径：单拍时延（交付版双模式 `K07.sv`）**
