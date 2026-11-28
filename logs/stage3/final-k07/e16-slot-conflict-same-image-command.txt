@@ -1,0 +1,5 @@
+780e3860b0d7d807d33810481d00c087d95eae79
+6babf0f3acd5bbd0e50844c17c5953cab882e79c5d4bd6ac0d52d8bfb20e54c1  /home/xiangshan/k07_dual_xs_difftest_20261106/build9/emu
+8e677957f2fb77c24f02e4780393354a21078836eef47c5597d87f7c67c6ca4b  /home/xiangshan/projects/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+7da0834c8a7b125ab67ab0c7a4c3d511ceb9d435bfc98f5a19a7610ffea9706d  /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/final-regression/build/final-regression-riscv64-xs.bin
+/home/xiangshan/k07_dual_xs_difftest_20261106/build9/emu -i /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/final-regression/build/final-regression-riscv64-xs.bin --diff /home/xiangshan/projects/xs-env/NEMU/build/riscv64-nemu-interpreter-so 

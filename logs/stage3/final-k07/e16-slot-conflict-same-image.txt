@@ -1,0 +1,14 @@
+emu compiled at Nov  8 2026, 21:16:45
+Using simulated 32768B flash
+Using simulated 8386560MB RAM
+The image is /mnt/c/Users/29125/Documents/Codex/2026-11-28/https-github-com-wsyzz182-cie2026-z/work/delivery/code/stage3/final-regression/build/final-regression-riscv64-xs.bin
+The reference model is /home/xiangshan/projects/xs-env/NEMU/build/riscv64-nemu-interpreter-so
+The first instruction of core 0 has commited. Difftest enabled. 
+Assertion failed at /home/xiangshan/k07_dual_xs_difftest_20261106/build8/rtl/VDotFu.sv:130.
+The simulation stopped. There might be some assertion failed.
+Core 0: [31mABORT at pc = 0x80000248
+[0m[35mCore-0 instrCnt = 120, cycleCnt = 2598, IPC = 0.046189
+[0m[34mSeed=0 Guest cycle spent: 2601 (this will be different from cycleCnt if emu loads a snapshot)
+[0m[34mHost time spent: 4078ms
+[0mAssertion failed: VDotFu: e16 pass-2 request slot collides with a new vdot request (e16 must be followed by at least one bubble)
+    at VDotFu.scala:103 assert(!pass2Conflict,
